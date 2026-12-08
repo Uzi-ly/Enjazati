@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#1D9E75">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="إنجازاتي">
+<meta name="apple-mobile-web-app-title" content="أهدافي">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>إنجازاتي</title>
+<title>أهدافي</title>
 <style>
 :root{
   --bg:#F6F5F2;--card:#FFFFFF;--ink:#1F1F1E;--muted:#6B6A65;--line:#DDDBD3;
@@ -249,7 +249,7 @@ function createStore(storage, firstYear = 2026) {
     toggleItem(sid, iid) { editable(); const it = item(sid, iid); it.done = !it.done; commit(); },
 
     exportJson: () => JSON.stringify(data, null, 2),
-    importJson(json) { const d = Core.parse(json) || fail('الملف غير صالح أو ليس نسخة احتياطية من إنجازاتي.'); data = d; commit(); },
+    importJson(json) { const d = Core.parse(json) || fail('الملف غير صالح أو ليس نسخة احتياطية من أهدافي.'); data = d; commit(); },
   };
 }
 
@@ -343,12 +343,12 @@ const localStore = {
     const y = store.year, pct = Core.yearPct(y), n = y.sections.length;
     app.innerHTML = `
       <div class="top">
-        <h1><button class="yearbtn" data-act="years" aria-label="تغيير السنة"><span class="ttl">${esc('إنجازاتي ' + y.year)}</span><span class="dd">▾</span></button></h1>
+        <h1><button class="yearbtn" data-act="years" aria-label="تغيير السنة"><span class="ttl">${esc('أهدافي ' + y.year)}</span><span class="dd">▾</span></button></h1>
         <button class="icon" data-act="menu" aria-label="القائمة">${MORE}</button>
       </div>
       <section class="card year">
         ${ring(pct, 124, 11, 30)}
-        <div><h2>نسبة الإنجاز السنوية</h2>
+        <div><h2>نسبة تحقيق الأهداف السنوية</h2>
         <p>${n ? `متوسط ${n} ${n === 1 ? 'قسم' : n === 2 ? 'قسمين' : n <= 10 ? 'أقسام' : 'قسماً'}، لكل قسم وزن متساوٍ` : 'لا توجد أقسام بعد'}</p></div>
       </section>
       ${y.locked ? '<div class="banner">هذه السنة مقفلة للعرض فقط. يمكنك فتح القفل من القائمة.</div>' : ''}
@@ -384,10 +384,10 @@ const localStore = {
           <div class="bar"><i id="secBar"></i></div>
         </section>
         <form class="new" id="newItem" autocomplete="off">
-          <input id="newName" placeholder="اسم الإنجاز الجديد" maxlength="120" enterkeyhint="done" aria-label="اسم الإنجاز الجديد">
+          <input id="newName" placeholder="اسم الهدف الجديد" maxlength="120" enterkeyhint="done" aria-label="اسم الهدف الجديد">
           <button type="submit">إضافة</button>
         </form>
-        <p class="empty" id="secEmpty">لا توجد عناصر بعد. اكتب اسم أول إنجاز في الأعلى.</p>
+        <p class="empty" id="secEmpty">لا توجد عناصر بعد. اكتب اسم أول هدف في الأعلى.</p>
         <ul class="list" id="itemList"></ul>`;
       document.getElementById('newItem').addEventListener('submit', e => {
         e.preventDefault();
@@ -423,7 +423,7 @@ const localStore = {
   async function chooseYear() {
     const years = store.yearsNewestFirst();
     const v = await sheet('اختر السنة', years.map(y => ({
-      label: 'إنجازاتي ' + y.year + (y.locked ? ' (مقفلة)' : ''), value: y.id,
+      label: 'أهدافي ' + y.year + (y.locked ? ' (مقفلة)' : ''), value: y.id,
       kind: y.id === store.year.id ? 'primary' : '',
     })));
     if (v) run(() => store.selectYear(v));
@@ -431,7 +431,7 @@ const localStore = {
 
   async function mainMenu() {
     const y = store.year;
-    const v = await sheet('إنجازاتي ' + y.year, [
+    const v = await sheet('أهدافي ' + y.year, [
       { label: 'تغيير السنة', value: 'years' },
       { label: 'إنشاء السنة الجديدة', value: 'new' },
       { label: y.locked ? 'فتح قفل هذه السنة' : 'قفل هذه السنة', value: 'lock' },
@@ -444,9 +444,9 @@ const localStore = {
     if (v === 'import') document.getElementById('importFile').click();
     if (v === 'new') {
       const next = store.nextYearNumber();
-      const ok = await confirmBox('إنجازاتي ' + next,
-        `سيتم إنشاء مشروع إنجازاتي ${next} بنفس أسماء الأقسام وبدون أي عناصر. السنوات السابقة ستُقفل للعرض فقط حتى لا تتغير بياناتها.`, 'إنشاء');
-      if (ok) run(() => { store.createNextYear(); toast('تم إنشاء إنجازاتي ' + next); });
+      const ok = await confirmBox('أهدافي ' + next,
+        `سيتم إنشاء مشروع أهدافي ${next} بنفس أسماء الأقسام وبدون أي عناصر. السنوات السابقة ستُقفل للعرض فقط حتى لا تتغير بياناتها.`, 'إنشاء');
+      if (ok) run(() => { store.createNextYear(); toast('تم إنشاء أهدافي ' + next); });
     }
   }
 
